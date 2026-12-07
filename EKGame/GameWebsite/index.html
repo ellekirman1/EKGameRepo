@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guessit</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="home">
+  <div class="question-border" aria-hidden="true">
+    <div class="question-edge question-top"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></div>
+    <div class="question-edge question-bottom"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></div>
+    <div class="question-edge question-left"><span>?</span><span>?</span><span>?</span><span>?</span></div>
+    <div class="question-edge question-right"><span>?</span><span>?</span><span>?</span><span>?</span></div>
+  </div>
+  <header class="site-header">
+    <a class="settings-link" href="settings.html" data-label="settings" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 3-.6 2.4-2 .9-2.2-.7-2 3.4 1.7 1.7v2.6L2.2 15l2 3.4 2.2-.7 2 .9L9 21h4l.6-2.4 2-.9 2.2.7 2-3.4-1.7-1.7v-2.6L19.8 9l-2-3.4-2.2.7-2-.9L13 3Z"/><circle cx="11" cy="12" r="3"/></svg>
+    </a>
+  </header>
+  <main class="center">
+    <form id="play-form" class="play-form" action="guessit.html">
+      <h1 class="home-title">Guessit</h1>
+      <button class="play-button" type="submit" data-i18n="play" disabled>Play Guessit</button>
+      <label for="username" data-i18n="username">Enter Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" maxlength="100" required>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | Guessit</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="settings">
+  <header class="site-header">
+    <a class="brand" href="index.html">Guessit</a>
+    <a class="settings-link" href="settings.html" data-label="settings" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 3-.6 2.4-2 .9-2.2-.7-2 3.4 1.7 1.7v2.6L2.2 15l2 3.4 2.2-.7 2 .9L9 21h4l.6-2.4 2-.9 2.2.7 2-3.4-1.7-1.7v-2.6L19.8 9l-2-3.4-2.2.7-2-.9L13 3Z"/><circle cx="11" cy="12" r="3"/></svg>
+    </a>
+  </header>
+  <main class="center"><section class="settings-panel" aria-labelledby="settings-heading">
+    <h1 id="settings-heading" data-i18n="settings">Settings</h1>
+    <div class="setting-row"><label for="dark-mode" data-i18n="dark">Dark mode</label><input id="dark-mode" class="switch" type="checkbox" role="switch"></div>
+    <p id="theme-status" class="theme-status" aria-live="polite"></p>
+    <label class="language-label" for="language" data-i18n="language">Language</label>
+    <select id="language"></select>
+  </section></main>
+</body>
+</html>

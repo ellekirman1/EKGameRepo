@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guessit</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script src="questions.js" defer></script>
+  <script src="snake.js" defer></script>
+</head>
+<body data-page="game">
+  <div id="wrong-answer-flash" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html">Guessit</a>
+    <a class="settings-link" href="settings.html?from=guessit" data-label="settings" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 3-.6 2.4-2 .9-2.2-.7-2 3.4 1.7 1.7v2.6L2.2 15l2 3.4 2.2-.7 2 .9L9 21h4l.6-2.4 2-.9 2.2.7 2-3.4-1.7-1.7v-2.6L19.8 9l-2-3.4-2.2.7-2-.9L13 3Z"/><circle cx="11" cy="12" r="3"/></svg>
+    </a>
+  </header>
+  <main class="game-content">
+    <div class="scoreboard">
+      <bdi id="score-username"></bdi>
+      <span><span data-score-label="score">Score</span>: <strong data-score-value="score">0</strong></span>
+      <span><span data-score-label="best">High score</span>: <strong data-score-value="best">0</strong></span>
+    </div>
+    <p id="score-sync-status" role="status"></p>
+    <table class="game-grid" aria-label="Guessit">
+      <tbody>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p id="game-status" role="status"></p>
+    <p id="hunter-status" role="status">Red snake: sleeping</p>
+    <p class="game-help">Arrow keys to move. Your score counts boxes earned. Rarity bonus rounds (tools, foods, cities, singers) award 1–4 boxes and matching points: the more obscure the answer, the bigger the reward.
+      Wrong answers wake and strengthen the red snake. If time runs out, it’s game over. Avoid walls, yourself, and the red snake. At score 10, catch the golden snitch to win!</p>
+    <dialog id="math-dialog" aria-labelledby="math-title">
+      <form id="math-form">
+        <h1 id="math-title">Addition question</h1>
+        <p id="math-question" dir="ltr"></p>
+        <p id="question-countdown" role="timer"></p>
+        <label id="answer-label" for="math-answer">Your answer</label>
+        <input id="math-answer" type="number" step="1" required inputmode="numeric" autocomplete="off" aria-describedby="math-feedback" autofocus>
+        <p id="math-feedback" role="status"></p>
+        <button id="submit-answer" class="play-button" type="submit">Check answer</button>
+      </form>
+    </dialog>
+    <div id="snitch-announcement" class="snitch-announcement" role="status" aria-live="polite" hidden>
+      <div id="gold-burst" aria-hidden="true"></div>
+      <p class="snitch-message">Get the golden snitch to win!</p>
+    </div>
+    <dialog id="death-dialog" aria-labelledby="death-title">
+      <h1 id="death-title">You died!</h1>
+      <p><span data-score-label="score">Score</span>: <strong data-score-value="score">0</strong> · <span data-score-label="best">High score</span>: <strong data-score-value="best">0</strong></p>
+      <button id="restart-game" class="play-button" type="button" autofocus>Play again</button>
+      <a class="home-button" href="index.html" data-i18n="back">Back to home</a>
+    </dialog>
+    <a href="index.html" data-i18n="back">Back to home</a>
+  </main>
+</body>
+</html>
