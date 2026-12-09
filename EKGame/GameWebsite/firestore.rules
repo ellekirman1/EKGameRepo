@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /highscores/{nameKey}/players/{playerId} {
+      function signedIn() {
+        return request.auth != null;
+      }
+      function validScore() {
+        return nameKey.matches('^[0-9a-f]{64}$')
+          && request.resource.data.keys().hasOnly(['score'])
+          && request.resource.data.score is int
+          && request.resource.data.score >= 0
+          && request.resource.data.score <= 9007199254740991;
+      }
+      allow get: if signedIn();
+      allow list: if signedIn() && request.query.limit != null && request.query.limit <= 1;
+      allow create: if signedIn() && request.auth.uid == playerId && validScore();
+      allow update: if signedIn() && request.auth.uid == playerId && validScore()
+        && request.resource.data.score >= resource.data.score;
+      allow delete: if false;
+    }
+  }
+}

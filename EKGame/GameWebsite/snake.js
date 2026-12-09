@@ -75,25 +75,41 @@
       element.textContent = scoreFormat.format(element.dataset.scoreValue === 'score' ? score : best);
     });
   }
+  let syncingScore = false, syncAgain = false, scoreRetry = null;
   async function syncBest() {
     if (!username) return;
+    if (syncingScore) { syncAgain = true; return; }
+    syncingScore = true;
+    clearTimeout(scoreRetry);
     const syncStatus = document.querySelector('#score-sync-status');
     try {
-      const response = await fetch('/api/highscore', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, score: best }),
-        keepalive: true
-      });
-      if (!response.ok) throw new Error('Score save failed');
-      const saved = await response.json();
-      if (!Number.isSafeInteger(saved.score) || saved.score < 0) throw new Error('Invalid score');
-      best = Math.max(best, saved.score);
-      try { localStorage.setItem(scoreKey, String(best)); } catch {}
-      showScores();
-      syncStatus.textContent = '';
-    } catch {
-      syncStatus.textContent = 'High score has not synced. Reconnect or reload to try again.';
+      do {
+        syncAgain = false;
+        let saved;
+        if (window.GuessitScores) {
+          saved = { score: await window.GuessitScores.sync(username, best) };
+        } else {
+          const response = await fetch('/api/highscore', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, score: best }),
+            keepalive: true
+          });
+          if (!response.ok) throw new Error('Score save failed');
+          saved = await response.json();
+        }
+        if (!Number.isSafeInteger(saved.score) || saved.score < 0) throw new Error('Invalid score');
+        best = Math.max(best, saved.score, readBest());
+        try { localStorage.setItem(scoreKey, String(best)); } catch {}
+        showScores();
+      } while (syncAgain);
+      syncStatus.textContent = window.GuessitScores ? 'High score saved online.' : '';
+    } catch (error) {
+      console.error('High score sync failed:', error);
+      syncStatus.textContent = `High score has not synced yet. ${error.message || 'Check your connection.'}`;
+      scoreRetry = setTimeout(syncBest, 15000);
+    } finally {
+      syncingScore = false;
     }
   }
   syncBest();

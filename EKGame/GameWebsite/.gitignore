@@ -1,2 +1,5 @@
 data/
 __pycache__/
+public/
+.firebase/
+firebase-debug.log*

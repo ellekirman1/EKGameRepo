@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC_FILES = {"index.html", "guessit.html", "settings.html", "styles.css",
-                "app.js", "questions.js", "snake.js"}
+                "app.js", "questions.js", "snake.js", "cloud-scores.js", "cloud-scores.mjs"}
 
 
 def make_server(port=8000, database=None):
